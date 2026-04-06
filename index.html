@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Canteen - Smart Digital Canteen Management System with online ordering, order tracking, and digital payments">
+    <title>E-Canteen | Smart Digital Canteen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ===================== SPLASH / LOGIN SCREEN ===================== -->
+    <section id="login-screen" class="screen active-screen">
+        <div class="login-bg-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+        <div class="login-container">
+            <div class="login-brand">
+                <div class="brand-icon">
+                    <i class="fas fa-utensils"></i>
+                </div>
+                <h1>E-Canteen</h1>
+                <p class="brand-tagline">Smart Digital Canteen Management</p>
+            </div>
+            <div class="login-card glass-card">
+                <div class="login-tabs">
+                    <button class="login-tab active" data-role="user" id="user-login-tab">
+                        <i class="fas fa-user"></i> User
+                    </button>
+                    <button class="login-tab" data-role="admin" id="admin-login-tab">
+                        <i class="fas fa-user-shield"></i> Admin
+                    </button>
+                </div>
+                <form id="login-form" autocomplete="off">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="text" id="login-username" placeholder="Username or Email" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                        <button type="button" class="toggle-pw" id="toggle-password">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="login-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="remember-me"> Remember me
+                        </label>
+                        <a href="#" class="forgot-pw">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-login" id="login-btn">
+                        <span>Sign In</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                    <p class="login-hint" id="login-hint">
+                        <i class="fas fa-info-circle"></i>
+                        User: user / user123 &nbsp;|&nbsp; Admin: admin / admin123
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== MAIN APP SHELL ===================== -->
+    <section id="app-shell" class="screen">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-brand">
+                    <i class="fas fa-utensils"></i>
+                    <span>E-Canteen</span>
+                </div>
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="user-info">
+                    <span class="user-name" id="sidebar-username">User</span>
+                    <span class="user-role" id="sidebar-role">Customer</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item active" data-page="dashboard">
+                    <a href="#"><i class="fas fa-th-large"></i><span>Dashboard</span></a>
+                </li>
+                <li class="nav-item" data-page="menu">
+                    <a href="#"><i class="fas fa-book-open"></i><span>Menu & Order</span></a>
+                </li>
+                <li class="nav-item" data-page="order-book">
+                    <a href="#"><i class="fas fa-clipboard-list"></i><span>Order Book</span></a>
+                </li>
+                <li class="nav-item" data-page="order-tracking">
+                    <a href="#"><i class="fas fa-route"></i><span>Order Tracking</span></a>
+                </li>
+                <li class="nav-item" data-page="payment">
+                    <a href="#"><i class="fas fa-qrcode"></i><span>Payment</span></a>
+                </li>
+                <!-- Admin-only nav items -->
+                <li class="nav-item admin-only" data-page="admin-panel">
+                    <a href="#"><i class="fas fa-cogs"></i><span>Admin Panel</span></a>
+                </li>
+            </ul>
+
+            <div class="sidebar-footer">
+                <button id="logout-btn" class="btn-logout">
+                    <i class="fas fa-sign-out-alt"></i><span>Logout</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="main-content">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button id="mobile-menu-btn" class="mobile-menu-btn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h2 id="page-title" class="page-title">Dashboard</h2>
+                </div>
+                <div class="topbar-right">
+                    <div class="topbar-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search..." id="global-search">
+                    </div>
+                    <button class="topbar-icon" id="notif-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="badge" id="notif-badge">3</span>
+                    </button>
+                    <button class="topbar-icon" id="cart-btn">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span class="badge" id="cart-badge">0</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- ============ PAGE: DASHBOARD ============ -->
+            <div id="page-dashboard" class="page active-page">
+                <div class="dashboard-stats">
+                    <div class="stat-card stat-gradient-1">
+                        <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total-orders">0</span>
+                            <span class="stat-label">Total Orders</span>
+                        </div>
+                        <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+                    </div>
+                    <div class="stat-card stat-gradient-2">
+                        <div class="stat-icon"><i class="fas fa-indian-rupee-sign"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-revenue">₹0</span>
+                            <span class="stat-label">Revenue</span>
+                        </div>
+                        <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 8%</div>
+                    </div>
+                    <div class="stat-card stat-gradient-3">
+                        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-pending">0</span>
+                            <span class="stat-label">Pending</span>
+                        </div>
+                        <div class="stat-trend down"><i class="fas fa-arrow-down"></i> 3%</div>
+                    </div>
+                    <div class="stat-card stat-gradient-4">
+                        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-completed">0</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <div class="stat-trend up"><i class="fas fa-arrow-up"></i> 15%</div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dash-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-fire"></i> Popular Items</h3>
+                        </div>
+                        <div class="popular-items" id="popular-items">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="dash-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-history"></i> Recent Orders</h3>
+                        </div>
+                        <div class="recent-orders" id="recent-orders">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ PAGE: MENU & ORDER ============ -->
+            <div id="page-menu" class="page">
+                <div class="menu-controls">
+                    <div class="menu-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="menu-search-input" placeholder="Search menu items...">
+                    </div>
+                    <div class="menu-categories" id="menu-categories">
+                        <button class="cat-btn active" data-cat="all">All</button>
+                        <button class="cat-btn" data-cat="snacks">🍟 Snacks</button>
+                        <button class="cat-btn" data-cat="meals">🍛 Meals</button>
+                        <button class="cat-btn" data-cat="beverages">☕ Beverages</button>
+                        <button class="cat-btn" data-cat="desserts">🍰 Desserts</button>
+                    </div>
+                </div>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- ============ PAGE: ORDER BOOK (STATUS) ============ -->
+            <div id="page-order-book" class="page">
+                <div class="order-book-header">
+                    <div class="ob-filters">
+                        <button class="ob-filter active" data-status="all">All</button>
+                        <button class="ob-filter" data-status="pending">Pending</button>
+                        <button class="ob-filter" data-status="preparing">Preparing</button>
+                        <button class="ob-filter" data-status="ready">Ready</button>
+                        <button class="ob-filter" data-status="delivered">Delivered</button>
+                    </div>
+                </div>
+                <div class="order-book-table-wrapper glass-card">
+                    <table class="order-table" id="order-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Items</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Time</th>
+                                <th class="admin-only">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="order-table-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                    <div class="empty-state" id="order-book-empty" style="display:none;">
+                        <i class="fas fa-inbox"></i>
+                        <p>No orders found</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ PAGE: ORDER TRACKING ============ -->
+            <div id="page-order-tracking" class="page">
+                <div class="tracking-container">
+                    <div class="tracking-search glass-card">
+                        <h3><i class="fas fa-search-location"></i> Track Your Order</h3>
+                        <div class="tracking-input-group">
+                            <input type="text" id="track-order-id" placeholder="Enter Order ID (e.g. ORD-001)">
+                            <button class="btn btn-primary" id="track-btn">
+                                <i class="fas fa-search"></i> Track
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tracking-result glass-card" id="tracking-result" style="display:none;">
+                        <div class="tracking-order-info">
+                            <div>
+                                <span class="track-label">Order ID</span>
+                                <span class="track-value" id="track-display-id"></span>
+                            </div>
+                            <div>
+                                <span class="track-label">Items</span>
+                                <span class="track-value" id="track-display-items"></span>
+                            </div>
+                            <div>
+                                <span class="track-label">Amount</span>
+                                <span class="track-value" id="track-display-amount"></span>
+                            </div>
+                        </div>
+                        <div class="tracking-timeline" id="tracking-timeline">
+                            <div class="timeline-step completed" data-step="confirmed">
+                                <div class="step-icon"><i class="fas fa-check"></i></div>
+                                <div class="step-info">
+                                    <span class="step-title">Order Confirmed</span>
+                                    <span class="step-time" id="time-confirmed"></span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" data-step="preparing">
+                                <div class="step-icon"><i class="fas fa-fire-burner"></i></div>
+                                <div class="step-info">
+                                    <span class="step-title">Preparing</span>
+                                    <span class="step-time" id="time-preparing"></span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" data-step="ready">
+                                <div class="step-icon"><i class="fas fa-bell-concierge"></i></div>
+                                <div class="step-info">
+                                    <span class="step-title">Ready for Pickup</span>
+                                    <span class="step-time" id="time-ready"></span>
+                                </div>
+                            </div>
+                            <div class="timeline-step" data-step="delivered">
+                                <div class="step-icon"><i class="fas fa-circle-check"></i></div>
+                                <div class="step-info">
+                                    <span class="step-title">Delivered</span>
+                                    <span class="step-time" id="time-delivered"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tracking-not-found glass-card" id="tracking-not-found" style="display:none;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>Order not found. Please check the Order ID and try again.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ PAGE: PAYMENT ============ -->
+            <div id="page-payment" class="page">
+                <div class="payment-container">
+                    <div class="payment-summary glass-card">
+                        <h3><i class="fas fa-file-invoice"></i> Order Summary</h3>
+                        <div class="payment-items" id="payment-items">
+                            <!-- Populated by JS -->
+                        </div>
+                        <div class="payment-total">
+                            <span>Total:</span>
+                            <span id="payment-total-amount">₹0</span>
+                        </div>
+                    </div>
+                    <div class="payment-methods glass-card">
+                        <h3><i class="fas fa-wallet"></i> Pay via QR Code</h3>
+                        <div class="qr-section">
+                            <div class="qr-code" id="qr-code-display">
+                                <canvas id="qr-canvas"></canvas>
+                            </div>
+                            <p class="qr-instruction">Scan this QR code with any UPI app to pay</p>
+                            <div class="upi-apps">
+                                <span class="upi-badge"><i class="fas fa-mobile-screen"></i> Google Pay</span>
+                                <span class="upi-badge"><i class="fas fa-mobile-screen"></i> PhonePe</span>
+                                <span class="upi-badge"><i class="fas fa-mobile-screen"></i> Paytm</span>
+                            </div>
+                        </div>
+                        <div class="payment-divider"><span>or</span></div>
+                        <button class="btn btn-primary btn-pay" id="simulate-payment-btn">
+                            <i class="fas fa-credit-card"></i> Simulate Payment
+                        </button>
+                    </div>
+
+                    <div class="payment-success glass-card" id="payment-success" style="display:none;">
+                        <div class="success-animation">
+                            <div class="checkmark-circle">
+                                <i class="fas fa-check"></i>
+                            </div>
+                        </div>
+                        <h3>Payment Successful!</h3>
+                        <p id="payment-success-msg">Your order has been placed.</p>
+                        <button class="btn btn-primary" id="go-to-tracking-btn">
+                            <i class="fas fa-route"></i> Track Order
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ============ PAGE: ADMIN PANEL ============ -->
+            <div id="page-admin-panel" class="page admin-only">
+                <div class="admin-grid">
+                    <div class="admin-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-plus-circle"></i> Add Menu Item</h3>
+                        </div>
+                        <form id="add-item-form">
+                            <div class="input-group">
+                                <i class="fas fa-hamburger"></i>
+                                <input type="text" id="item-name" placeholder="Item Name" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-indian-rupee-sign"></i>
+                                <input type="number" id="item-price" placeholder="Price (₹)" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-layer-group"></i>
+                                <select id="item-category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="snacks">🍟 Snacks</option>
+                                    <option value="meals">🍛 Meals</option>
+                                    <option value="beverages">☕ Beverages</option>
+                                    <option value="desserts">🍰 Desserts</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-image"></i>
+                                <input type="text" id="item-emoji" placeholder="Emoji (e.g. 🍕)" required>
+                            </div>
+                            <div class="input-group">
+                                <i class="fas fa-align-left"></i>
+                                <input type="text" id="item-desc" placeholder="Short Description" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-plus"></i> Add Item
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="admin-card glass-card">
+                        <div class="card-header">
+                            <h3><i class="fas fa-chart-bar"></i> Order Analytics</h3>
+                        </div>
+                        <div class="analytics-chart" id="analytics-chart">
+                            <div class="chart-bars" id="chart-bars">
+                                <!-- Populated by JS -->
+                            </div>
+                            <div class="chart-labels" id="chart-labels">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="admin-card glass-card full-width">
+                        <div class="card-header">
+                            <h3><i class="fas fa-tasks"></i> Manage Orders</h3>
+                        </div>
+                        <div class="manage-orders" id="manage-orders">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Cart Drawer -->
+        <div class="cart-overlay" id="cart-overlay"></div>
+        <aside class="cart-drawer" id="cart-drawer">
+            <div class="cart-header">
+                <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+                <button id="close-cart" class="close-cart"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <div class="empty-cart" id="empty-cart">
+                    <i class="fas fa-shopping-basket"></i>
+                    <p>Your cart is empty</p>
+                </div>
+            </div>
+            <div class="cart-footer" id="cart-footer" style="display:none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+                <button class="btn btn-primary btn-checkout" id="checkout-btn">
+                    <i class="fas fa-arrow-right"></i> Proceed to Pay
+                </button>
+            </div>
+        </aside>
+
+        <!-- Notification Drawer -->
+        <div class="notif-overlay" id="notif-overlay"></div>
+        <aside class="notif-drawer" id="notif-drawer">
+            <div class="notif-header">
+                <h3><i class="fas fa-bell"></i> Notifications</h3>
+                <button id="close-notif" class="close-notif"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="notif-list" id="notif-list">
+                <!-- Populated by JS -->
+            </div>
+        </aside>
+    </section>
+
+    <!-- Toast container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
